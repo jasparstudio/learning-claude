@@ -53,7 +53,12 @@ function pinProblem(pin) {
 }
 
 // ---------- boot: invite code and admin claim ----------
-if (!getSetting('invite')) setSetting('invite', 'JS-' + code(6));
+// Group invite codes (v2.1). The first start after the upgrade keeps the old single code as "General".
+function newInviteCode() { let c; do { c = 'JS-' + code(6); } while (one('SELECT 1 FROM invites WHERE code = ?', c)); return c; }
+if (!one('SELECT 1 FROM invites LIMIT 1')) {
+  const g = run('INSERT INTO invites(name, code, active, created_at) VALUES(?, ?, 1, ?)', 'General', getSetting('invite') || newInviteCode(), now());
+  run("UPDATE users SET invite_id = ? WHERE invite_id IS NULL AND role <> 'admin'", Number(g.lastInsertRowid));
+}
 function bootClaim() {
   if (one("SELECT 1 FROM users WHERE role = 'admin'")) { setSetting('claim_hash', ''); return; }
   const c = code(5) + '-' + code(5);
@@ -258,7 +263,7 @@ function stateFor(u) {
 
 // ---------- admin ----------
 function adminOverview() {
-  const users = all('SELECT id, name, role, fame, created_at, last_seen, locked_until, reset_expires FROM users ORDER BY COALESCE(last_seen, created_at) DESC');
+  const users = all('SELECT u.id, u.name, u.role, u.fame, u.created_at, u.last_seen, u.locked_until, u.reset_expires, i.name invite_name FROM users u LEFT JOIN invites i ON i.id = u.invite_id ORDER BY COALESCE(u.last_seen, u.created_at) DESC');
   const certs = all('SELECT medal, track FROM certificates WHERE revoked = 0 AND track > 0');
   const learners = users.map(u => {
     const best = bestByTrack(u.id);
@@ -267,7 +272,7 @@ function adminOverview() {
       id: u.id, name: u.name, role: u.role, level: levelFor(xp), xp,
       items: one('SELECT COUNT(*) n FROM progress WHERE user_id = ?', u.id).n,
       medals: TRACKS.map(t => (best[t.k] ? best[t.k].medal : 'none')),
-      lastSeen: u.last_seen, createdAt: u.created_at,
+      lastSeen: u.last_seen, createdAt: u.created_at, joinedWith: u.invite_name || null,
       locked: !!(u.locked_until && u.locked_until > now()), resetPending: !!(u.reset_expires && u.reset_expires > now())
     };
   });
@@ -286,7 +291,9 @@ function adminOverview() {
       passed: one("SELECT COUNT(*) n FROM attempts WHERE submitted_at IS NOT NULL AND medal <> 'none'").n,
       certs: certs.length, gold: certs.filter(c => c.medal === 'gold').length, silver: certs.filter(c => c.medal === 'silver').length, bronze: certs.filter(c => c.medal === 'bronze').length
     },
-    invite: getSetting('invite'), learners, banks,
+    invites: all('SELECT i.id, i.name, i.code, i.active, i.created_at createdAt, (SELECT COUNT(*) FROM users u WHERE u.invite_id = i.id) joined FROM invites i ORDER BY i.active DESC, i.created_at DESC'),
+    invite: (one('SELECT code FROM invites WHERE active = 1 ORDER BY created_at LIMIT 1') || {}).code || null,
+    learners, banks,
     news: all('SELECT id, title, url, kind, minutes, added_at FROM news ORDER BY added_at DESC'),
     certificates: all('SELECT c.no, c.track, c.medal, c.score, c.name, c.issued_at, c.revoked FROM certificates c ORDER BY c.issued_at DESC LIMIT 200')
       .map(c => ({ ...c, trackName: trackName(c.track) }))
@@ -308,12 +315,13 @@ on('POST', '/api/register', async (req) => {
   const invite = String(b.invite || '').trim().toUpperCase();
   const claim = getSetting('claim_hash');
   const isClaim = !!claim && sha(invite) === claim;
-  if (!isClaim && invite !== getSetting('invite')) fail(400, 'That invite code is not right. Ask the person who invited you.');
+  const inv = isClaim ? null : one('SELECT id FROM invites WHERE code = ? AND active = 1', invite);
+  if (!isClaim && !inv) fail(400, 'That invite code is not right. Ask the person who invited you.');
   if (one('SELECT 1 FROM users WHERE name_key = ?', nameKey(name))) fail(409, 'That name is already registered. If it is you, sign in. If not, add a middle initial.');
   const pinHash = await hashPin(b.pin);
   const uid = tx(() => {
-    const r = run('INSERT INTO users(name, name_key, pin_hash, role, fame, created_at, last_seen) VALUES(?, ?, ?, ?, ?, ?, ?)',
-      name, nameKey(name), pinHash, isClaim ? 'admin' : 'learner', b.fame ? 1 : 0, now(), now());
+    const r = run('INSERT INTO users(name, name_key, pin_hash, role, fame, created_at, last_seen, invite_id) VALUES(?, ?, ?, ?, ?, ?, ?, ?)',
+      name, nameKey(name), pinHash, isClaim ? 'admin' : 'learner', b.fame ? 1 : 0, now(), now(), inv ? inv.id : null);
     if (isClaim) setSetting('claim_hash', '');
     return Number(r.lastInsertRowid);
   });
@@ -476,7 +484,23 @@ on('POST', '/api/admin/claim', async (req) => {
   return { ok: true };
 });
 on('GET', '/api/admin/overview', (req) => { needAdmin(req); return adminOverview(); });
-on('POST', '/api/admin/invite', async (req) => { needAdmin(req); await body(req); setSetting('invite', 'JS-' + code(6)); return adminOverview(); });
+on('POST', '/api/admin/invites', async (req) => {
+  needAdmin(req); const b = await body(req);
+  const name = String(b.name || '').normalize('NFKC').trim().replace(/\s+/g, ' ');
+  if (name.length < 2 || name.length > 40 || !/^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} .&'-]*$/u.test(name)) fail(400, 'Give the group a name of 2 to 40 letters or numbers, for example Board.');
+  if (one('SELECT 1 FROM invites WHERE lower(name) = lower(?) AND active = 1', name)) fail(409, 'A group with that name already has a code that is on.');
+  if (one('SELECT COUNT(*) n FROM invites').n >= 100) fail(400, 'That is 100 codes. Switch off old ones before making more.');
+  run('INSERT INTO invites(name, code, active, created_at) VALUES(?, ?, 1, ?)', name, newInviteCode(), now());
+  return adminOverview();
+});
+on('POST', '/api/admin/invites/:id', async (req, p) => {
+  needAdmin(req); const b = await body(req);
+  const inv = one('SELECT id, name FROM invites WHERE id = ?', Number(p.id));
+  if (!inv) fail(404, 'Code not found.');
+  if (b.active && one('SELECT 1 FROM invites WHERE lower(name) = lower(?) AND active = 1 AND id <> ?', inv.name, inv.id)) fail(409, 'Another code for that group is on. Switch it off first.');
+  run('UPDATE invites SET active = ? WHERE id = ?', b.active ? 1 : 0, inv.id);
+  return adminOverview();
+});
 on('POST', '/api/admin/reset-pin', async (req) => {
   needAdmin(req); const b = await body(req);
   const u = one('SELECT id FROM users WHERE id = ?', Number(b.user));

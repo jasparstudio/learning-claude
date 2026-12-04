@@ -547,7 +547,7 @@
         (ADM.shown ? '<div class="id-hero"><div class="stack gap-6"><span class="t-sm t-bold">Reset code for ' + esc(ADM.shown.name) + '</span><span class="code-show">' + esc(ADM.shown.code) + '</span><span class="t-sm t-ink2">Give it to them in person or by message. It works once, until ' + esc(ftime(ADM.shown.expiresAt)) + '. Their old PIN keeps working until they use it. This code is not shown again.</span><div class="row gap-6"><button class="btn btn-xs" type="button" data-act="copytext" data-text="' + esc(ADM.shown.code) + '">' + ico('i-copy', 'icon-sm') + 'Copy</button><button class="btn btn-xs" type="button" data-act="hidecode">Done</button></div></div></div>' : '') +
         '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Level</th><th>Items</th><th>Medals</th><th>Last active</th><th>Role</th><th></th></tr></thead><tbody>' +
         o.learners.map(function (l) {
-          return '<tr><td><div class="row"><span class="avatar">' + esc(initials(l.name)) + '</span><b>' + esc(l.name) + '</b>' + (l.locked ? '<span class="tag bad">Locked</span>' : '') + (l.resetPending ? '<span class="tag gold">Reset code out</span>' : '') + '</div></td>' +
+          return '<tr><td><div class="row"><span class="avatar">' + esc(initials(l.name)) + '</span><span class="stack gap-2"><b>' + esc(l.name) + '</b>' + (l.joinedWith ? '<span class="t-xs t-ink2">via ' + esc(l.joinedWith) + '</span>' : '') + '</span>' + (l.locked ? '<span class="tag bad">Locked</span>' : '') + (l.resetPending ? '<span class="tag gold">Reset code out</span>' : '') + '</div></td>' +
             '<td>' + l.level.no + ' ' + esc(l.level.name) + '</td><td>' + l.items + '</td><td><span class="row gap-2">' + l.medals.map(function (m) { return m === 'none' ? '' : medal(m); }).join('') + '</span></td>' +
             '<td>' + rel(l.lastSeen) + '</td><td>' + (l.role === 'admin' ? '<span class="tag">Admin</span>' : 'Learner') + '</td>' +
             '<td><div class="row gap-6"><button class="btn btn-xs" type="button" data-act="resetpin" data-id="' + l.id + '" data-name="' + esc(l.name) + '">Reset PIN</button>' +
@@ -570,12 +570,22 @@
           P.questions.map(function (q, i) { return '<div class="q-item"><span class="t-xs t-bold t-ink3">' + esc(q.id) + ' · ' + esc(q.section) + '</span><b>' + (i + 1) + '. ' + esc(q.q) + '</b>' + q.options.map(function (op, j) { return '<span class="' + (j === q.answer ? 'right' : '') + '">' + 'ABCD'[j] + '. ' + esc(op) + (j === q.answer ? ' (right)' : '') + '</span>'; }).join('') + (q.source ? '<span class="t-xs t-ink2">Source: ' + esc(q.source) + '</span>' : '') + '</div>'; }).join('') + '</div></div>';
       }
     } else if (ADM.tab === 'invite') {
-      body = '<div class="grid-2"><div class="card"><div class="h-title">Invite code</div><div class="row"><span class="id-pill code-show">' + esc(o.invite) + '</span><button class="btn btn-xs" type="button" data-act="copytext" data-text="' + esc(o.invite) + '">' + ico('i-copy', 'icon-sm') + 'Copy</button></div>' +
-        '<div class="sub">Share it with the people you invite. Make a new one any time; people already registered are not affected.</div><div><button class="btn btn-xs" type="button" data-act="newinvite">' + (ADM.confirm === 'invite' ? 'Yes, replace the code' : 'Make a new code') + '</button></div></div>' +
+      var onN = o.invites.filter(function (i) { return i.active; }).length;
+      body = '<div class="card"><div class="between"><div class="h-title">Invite codes</div><span class="t-sm t-bold t-ink2">' + onN + ' on</span></div>' +
+        '<div class="sub">One code per group. Anyone with a group\'s code can join. Switch a code off to stop new sign ups with it; people who already joined keep their access.</div>' +
+        '<div class="stack gap-8">' + o.invites.map(function (i) {
+          var k = 'inv:' + i.id;
+          return '<div class="item-row inv-row' + (i.active ? '' : ' off') + '"><div class="grow stack gap-2"><span class="row gap-6"><b>' + esc(i.name) + '</b>' + (i.active ? '<span class="tag ok">On</span>' : '<span class="tag muted">Off</span>') + '</span>' +
+            '<span class="t-sm t-ink2"><span class="t-mono inv-code">' + esc(i.code) + '</span> · ' + i.joined + ' joined · made ' + fshort(i.createdAt) + '</span></div><div class="row wrap gap-6">' +
+            (i.active ? '<button class="btn btn-xs" type="button" data-act="copytext" data-text="' + esc(i.code) + '">' + ico('i-copy', 'icon-sm') + 'Copy code</button><button class="btn btn-xs" type="button" data-act="copyinvite" data-code="' + esc(i.code) + '">' + ico('i-chat', 'icon-sm') + 'Copy WhatsApp message</button>' : '') +
+            '<button class="btn btn-xs" type="button" data-act="invtoggle" data-id="' + i.id + '" data-on="' + (i.active ? '0' : '1') + '">' + (i.active ? (ADM.confirm === k ? 'Yes, switch off' : 'Switch off') : 'Switch on') + '</button></div></div>';
+        }).join('') + '</div>' +
+        '<form class="stack gap-6" data-form="invite"><span class="t-sm t-bold">New group code</span><div class="row wrap gap-6"><input class="text-in grow inv-name" name="name" maxlength="40" required autocomplete="off" placeholder="For example Board" aria-label="Group name"><button class="btn btn-primary" type="submit">Create code</button></div><div class="err" role="alert"></div></form></div>' +
+        '<div class="grid-2">' +
         '<form class="card" data-form="news"><div class="h-title">Add to New from Anthropic</div><label class="field-lbl">Title<input class="text-in" name="title" maxlength="140" required></label><label class="field-lbl">Link<input class="text-in" name="url" type="url" required placeholder="https://"></label>' +
         '<div class="grid-2"><label class="field-lbl">Type<select class="text-in" name="kind"><option value="video">Video</option><option value="course">Course</option><option value="guide">Guide</option><option value="webinar">Webinar</option></select></label><label class="field-lbl">Minutes<input class="text-in" name="minutes" type="number" min="1" max="999"></label></div>' +
-        '<div class="err" role="alert"></div><div><button class="btn btn-primary" type="submit">Add</button></div></form></div>' +
-        '<div class="card"><div class="h-title">New from Anthropic, as learners see it</div><div class="stack gap-6">' + (o.news.length ? o.news.map(function (n) { return '<div class="item-row"><span class="grow stack gap-2"><a class="item-title" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a><span class="t-xs t-ink2">' + esc(n.kind) + (n.minutes ? ' · ' + hm(n.minutes) : '') + ' · added ' + fshort(n.added_at) + '</span></span><button class="btn btn-xs" type="button" data-act="newsdel" data-id="' + n.id + '">Remove</button></div>'; }).join('') : '<div class="sub">Nothing added yet.</div>') + '</div></div>';
+        '<div class="err" role="alert"></div><div><button class="btn btn-primary" type="submit">Add</button></div></form>' +
+        '<div class="card"><div class="h-title">New from Anthropic, as learners see it</div><div class="stack gap-6">' + (o.news.length ? o.news.map(function (n) { return '<div class="item-row"><span class="grow stack gap-2"><a class="item-title" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a><span class="t-xs t-ink2">' + esc(n.kind) + (n.minutes ? ' · ' + hm(n.minutes) : '') + ' · added ' + fshort(n.added_at) + '</span></span><button class="btn btn-xs" type="button" data-act="newsdel" data-id="' + n.id + '">Remove</button></div>'; }).join('') : '<div class="sub">Nothing added yet.</div>') + '</div></div></div>';
     } else {
       body = '<div class="card"><div class="h-title">Certificates issued</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Number</th><th>Name</th><th>Track</th><th>Medal</th><th>Issued</th><th></th></tr></thead><tbody>' +
         (o.certificates.length ? o.certificates.map(function (c) {
@@ -585,10 +595,31 @@
         }).join('') : '<tr><td colspan="6"><span class="sub">None yet.</span></td></tr>') + '</tbody></table></div><div class="sub">A revoked certificate shows as not valid on the verify page.</div></div>';
     }
     paint('<section class="stack gap-16"><div class="between wrap"><h1 class="t-display">Admin</h1><div class="tabs-pill" role="group" aria-label="Admin sections">' + tabs + '</div></div>' +
-      '<div class="grid-4"><div class="kpi"><span class="t-xs t-bold t-ink3">LEARNERS</span><span class="t-display">' + K.learners + '</span><span class="t-xs t-ink2">' + K.activeWeek + ' active this week</span></div>' +
+      '<div class="grid-4 kpi-grid"><div class="kpi"><span class="t-xs t-bold t-ink3">LEARNERS</span><span class="t-display">' + K.learners + '</span><span class="t-xs t-ink2">' + K.activeWeek + ' active this week</span></div>' +
       '<div class="kpi"><span class="t-xs t-bold t-ink3">ITEMS TICKED</span><span class="t-display">' + num(K.ticks) + '</span><span class="t-xs t-ink2">all learners</span></div>' +
       '<div class="kpi"><span class="t-xs t-bold t-ink3">EXAMS TAKEN</span><span class="t-display">' + K.exams + '</span><span class="t-xs t-ink2">' + K.passed + ' passed</span></div>' +
       '<div class="kpi"><span class="t-xs t-bold t-ink3">CERTIFICATES</span><span class="t-display">' + K.certs + '</span><span class="t-xs t-ink2">' + K.gold + ' gold · ' + K.silver + ' silver · ' + K.bronze + ' bronze</span></div></div>' + body + '</section>', true);
+  }
+  function inviteMessage(code) {
+    return ['*Learn Claude, at your own pace* \uD83C\uDF93', '',
+      'I have set up a small learning platform for us. It gathers Anthropic\'s own free courses and videos on Claude into 5 tracks, with a short exam at the end of each track and a certificate.', '',
+      '\uD83D\uDC49 ' + location.origin, '',
+      '*To join (2 minutes)*',
+      '1. Open the link. If it opens inside WhatsApp, choose *Open in Safari* (iPhone) or *Open in Chrome* (Android) first.',
+      '2. Tap *I am new*.',
+      '3. Type your name as you want it on your certificate.',
+      '4. Invite code: *' + code + '*',
+      '5. Choose a 6 digit PIN. Please do not reuse a bank or phone PIN, and avoid easy ones like 123456.',
+      '6. Tap *Start learning*.', '',
+      '*Put it on your phone like an app*',
+      'iPhone: in Safari, tap *Share*, then *Add to Home Screen*.',
+      'Android: in Chrome, tap the menu \u22EE, then *Install app*.', '',
+      '*Good to know*',
+      '\u2022 Sign in any time with your name and PIN, on phone or computer. Your progress is saved.',
+      '\u2022 A track\'s exam opens once you tick every item in it: 20 questions, 25 minutes, pass mark 70%.',
+      '\u2022 Forgot your PIN? Message me and I will send you a reset code.',
+      '\u2022 The courses are Anthropic\'s own and free. The certificate comes from Jaspar Studio; it is not an Anthropic certification.', '',
+      'Start with Track 1, *Starters*. Enjoy!'].join('\n');
   }
   function adminDo(promise) { return promise.then(function (o) { if (o && o.kpi) ADM.o = o; ADM.confirm = null; vAdmin(); }).catch(function (e) { toast(e.message); }); }
 
@@ -652,6 +683,7 @@
     else if (kind === 'reset') p = api('POST', '/api/reset', { name: d.name, code: d.code, pin: d.pin });
     else if (kind === 'pin') return api('POST', '/api/pin', { old: d.old, pin: d.pin }).then(function () { f.reset(); toast('Your new PIN is saved.'); }).catch(function (e) { formErr(f, e.message); }).then(done);
     else if (kind === 'claim') return api('POST', '/api/admin/claim', { code: d.code }).then(refresh).then(function () { toast('You are now the platform admin.'); go('admin'); }).catch(function (e) { formErr(f, e.message); }).then(done);
+    else if (kind === 'invite') return api('POST', '/api/admin/invites', { name: d.name }).then(function (o) { ADM.o = o; ADM.confirm = null; vAdmin(); toast('Code made for ' + d.name.trim() + '.'); }).catch(function (e) { formErr(f, e.message); }).then(done);
     else if (kind === 'news') return adminDo(api('POST', '/api/admin/news', { title: d.title, url: d.url, kind: d.kind, minutes: d.minutes ? Number(d.minutes) : null })).then(done);
     else if (kind === 'verify') { done(); return checkCert(d.no); }
     if (p) p.then(function () { return refresh(); }).then(function () { if (!location.hash || location.hash === '#') history.replaceState(null, '', '#home'); route(); toast('Welcome, ' + first(S.user.name) + '.'); })
@@ -754,7 +786,12 @@
     if (a === 'bclose') { ADM.preview = null; return vAdmin(); }
     if (a === 'bapprove') return adminDo(api('POST', '/api/admin/banks/' + el.dataset.k + '/approve')).then(function () { toast('Exam is live for track ' + el.dataset.k + '.'); });
     if (a === 'bwithdraw') return adminDo(api('POST', '/api/admin/banks/' + el.dataset.k + '/withdraw'));
-    if (a === 'newinvite') { if (ADM.confirm !== 'invite') { ADM.confirm = 'invite'; return vAdmin(); } return adminDo(api('POST', '/api/admin/invite')); }
+    if (a === 'invtoggle') {
+      var ik = 'inv:' + el.dataset.id;
+      if (el.dataset.on === '0' && ADM.confirm !== ik) { ADM.confirm = ik; return vAdmin(); }
+      return adminDo(api('POST', '/api/admin/invites/' + el.dataset.id, { active: el.dataset.on === '1' }));
+    }
+    if (a === 'copyinvite') return copy(inviteMessage(el.dataset.code), 'Message copied. Paste it in WhatsApp.');
     if (a === 'newsdel') return adminDo(api('POST', '/api/admin/news/' + el.dataset.id + '/remove'));
     if (a === 'cert') {
       var key = 'cert:' + el.dataset.no;

@@ -5,11 +5,12 @@ A learning platform that gathers Anthropic's own free courses, videos and guides
 ## What it is
 
 - **Five tracks:** 1 Starters, 2 Advanced users, 3 Prompt specialization, 4 Agentic AI, 5 Finance planning. 47 items (courses, videos, guides, a webinar, a plugin), about 38 hours. Every link opens an Anthropic site; links last checked 4 Dec 2026 (all 47 answer 200, no redirects).
-- **Sign in:** name plus a 6 digit PIN, with an invite code to register. PINs are stored scrambled (scrypt). Five wrong tries lock the account for 15 minutes; a forgotten PIN needs a one-use reset code from the admin (valid 48 hours).
+- **Sign in:** name plus a 6 digit PIN, with an invite code to register (group codes, see Admin). PINs are stored scrambled (scrypt). Five wrong tries lock the account for 15 minutes; a forgotten PIN needs a one-use reset code from the admin (valid 48 hours).
 - **Exams:** the exam opens when every item in the track is ticked and the track's question bank is approved. 20 questions drawn evenly across the bank's four sections, 25 minutes, pass 70%. Bronze 70, silver 85, gold 95. Retake after 24 hours; the best result counts. The answer key never leaves the server; the result shows topics and items to revisit, not the key.
 - **Rewards:** XP and six levels, 14 badges, stars per track, a weekly goal, a streak, an opt-in Hall of fame (certificates only). Pass all five exams for the Claude Practitioner certificate.
 - **Certificates:** numbered `JS-LP-YYYY-NNNN`, printable to PDF, verifiable at `/verify/<number>`. Signed "For Jaspar Studio" with the line that it is not an Anthropic certification. The admin can revoke and restore.
-- **Admin page** (inside the platform): learners, PIN resets, roles; question banks (upload, preview, approve, withdraw); invite code and news links; certificates.
+- **Admin page** (inside the platform): learners, PIN resets, roles; question banks (upload, preview, approve, withdraw); invite codes and news links; certificates.
+- **Invite codes (v2.1):** one reusable code per group (for example Board, Finance friends). The admin creates them on the Invite and news tab, sees how many joined with each, copies the code or a ready WhatsApp message, and can switch a code off (stops new sign ups; people already in keep access). The learners list shows which group each person joined with. On upgrade, the old single code became the group "General".
 - **Phone app:** the site installs to a phone's home screen and opens full screen (a web app: manifest, icons, service worker). Android Chrome shows an Install button; iPhone shows the Safari steps (Share, then Add to Home Screen). A card on Home (phones only, can be hidden) and on Me explains it. The service worker is network first and never caches `/api/`, so learners online always get the newest version.
 
 ## Files
@@ -46,7 +47,7 @@ Phone check 4 Dec 2026 (version 2.1): 18 screens at 360, 390, 768 and 1440 wide 
 DATA_DIR=./data PORT=3100 node --disable-warning=ExperimentalWarning server/server.mjs
 ```
 
-On first start with no admin, the server prints a one-use **admin claim code** to its log. Register with that code as the invite code and that account becomes the admin. The server also creates the learner invite code (`JS-` plus 6 characters), shown on the admin page.
+On first start with no admin, the server prints a one-use **admin claim code** to its log. Register with that code as the invite code and that account becomes the admin. The server also creates the first group invite code, "General" (`JS-` plus 6 characters), shown on the admin page.
 
 ## Hosting
 

@@ -99,6 +99,13 @@ CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS invites (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  code TEXT NOT NULL UNIQUE,
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS news (
   id INTEGER PRIMARY KEY,
   title TEXT NOT NULL,
@@ -108,6 +115,9 @@ CREATE TABLE IF NOT EXISTS news (
   added_at INTEGER NOT NULL
 );
 `);
+
+// v2.1: which invite code each learner joined with (added to existing databases in place).
+if (!db.prepare('PRAGMA table_info(users)').all().some(c => c.name === 'invite_id')) db.exec('ALTER TABLE users ADD COLUMN invite_id INTEGER');
 
 const stmtCache = new Map();
 export function q(sql) {
