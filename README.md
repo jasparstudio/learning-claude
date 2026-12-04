@@ -49,10 +49,11 @@ On first start with no admin, the server prints a one-use **admin claim code** t
 https://learn.jasparstudio.com
 
 - Coolify app `learning-claude`, uuid `6pnp3y20hhpv18lbqimdskfd`, project Jaspar Studio / production. Source: public repo https://github.com/jasparstudio/learning-claude, branch `main`, Dockerfile build pack.
-- **Port 3000.** Persistent storage must be mounted at **`/data`** (the SQLite file `learning.db` lives there). Without the volume every deploy wipes learners and certificates.
+- **Port 3000**, set in two places: General > Networking > Ports exposes, and each entry on the Domains page (a domain keeps its own internal port; on 4 Dec the learn domain still said 80 and the site gave 502 until it was changed). Persistent storage must be mounted at **`/data`** (the SQLite file `learning.db` lives there). Without the volume every deploy wipes learners and certificates.
 - Health check: `GET /healthz`. Headers: CSP, `X-Robots-Tag: noindex`, `X-Frame-Options: DENY`, `nosniff`. Session cookie is HttpOnly, SameSite Lax, Secure behind HTTPS.
 - DNS: Cloudflare zone jasparstudio.com, A record `learn` to `91.98.230.58`, DNS only.
-- First deploy: read the admin claim code from the Coolify log (Partha does this) and register with it.
+- Version 2 live 4 Dec 2026 (commit `1204b6c`); volume `6pnp3y20hhpv18lbqimdskfd-learning-claude-data` at `/data`.
+- First admin: read the claim code from the Coolify runtime log (Partha does this) and register with it. A new code is made at every start until an admin exists, so use the latest one.
 - Backup: copy `/data/learning.db` (with its `-wal` file) from the volume. The weekly report to the Jaspar Admin comes later.
 
 To update: edit, commit, push `main` (GitHub account Jaspar-keystone), then deploy with `POST https://s1coolhz.seapps.io/api/v1/deploy?uuid=6pnp3y20hhpv18lbqimdskfd` (no auto deploy on push). Check the live response, not the deploy status.
