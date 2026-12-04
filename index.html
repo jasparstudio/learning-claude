@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Claude</title>
+<meta name="description" content="Free courses, videos and guides from Anthropic, gathered into five tracks.">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  try { var t = localStorage.getItem('lc-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="daylight.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-shell">
+  <nav class="icon-rail" aria-label="Main">
+    <div class="logo-sq" aria-hidden="true">L</div>
+    <a class="rail-item" href="#home" data-nav="home"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a>
+    <a class="rail-item" href="#tracks-1" data-nav="tracks"><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>Tracks</a>
+    <a class="rail-item" href="#prompting" data-nav="prompting"><svg class="icon" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Prompts</a>
+    <a class="rail-item" href="#library" data-nav="library"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg>Library</a>
+  </nav>
+
+  <div class="main-col">
+    <header class="topbar">
+      <a class="context-chip" href="#home"><span>Learning Claude</span><small>by Jaspar Studio</small></a>
+      <div class="top-stats">
+        <span class="stat-pill ok"><svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg><span id="st-done">0</span><span class="hide-mob">&nbsp;done</span></span>
+        <span class="stat-pill brand hide-mob" id="st-left"></span>
+        <button class="btn btn-xs" id="theme-btn" type="button" aria-label="Change theme"><svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-sun" id="theme-ico"/></svg><span class="hide-mob" id="theme-lbl">System</span></button>
+      </div>
+    </header>
+    <main class="workspace" id="view" tabindex="-1"></main>
+  </div>
+
+  <nav class="bottom-dock" aria-label="Main">
+    <a class="dock-btn" href="#home" data-nav="home"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a>
+    <a class="dock-btn" href="#tracks-1" data-nav="tracks"><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>Tracks</a>
+    <a class="dock-btn" href="#prompting" data-nav="prompting"><svg class="icon" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Prompts</a>
+    <a class="dock-btn" href="#library" data-nav="library"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg>Library</a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5v-7Z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0V7Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<script src="app.js"></script>
+</body>
+</html>
