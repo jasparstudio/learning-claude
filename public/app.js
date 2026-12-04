@@ -111,7 +111,7 @@
   function installHidden() { try { return localStorage.getItem('lp-install-hide') === '1'; } catch (e) { return false; } }
   function installSteps() {
     var d = device();
-    if (INSTALL) return '<div class="sub">One tap puts Learning on your home screen. It opens full screen, like any other app.</div>';
+    if (INSTALL) return '<div class="sub">One tap puts Jaspar Learn on your home screen. It opens full screen, like any other app.</div>';
     if (d === 'ios') return '<ol class="steps"><li>Open this page in <b>Safari</b>. If it opened inside WhatsApp, tap the Safari button first.</li><li>Tap <b>Share</b> ' + ico('i-share', 'icon-sm') + ' at the bottom of the screen.</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>';
     if (d === 'android') return '<ol class="steps"><li>Open this page in <b>Chrome</b>. If it opened inside WhatsApp, tap the menu and choose <b>Open in Chrome</b>.</li><li>Tap the menu <b>⋮</b> at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>';
     return '<div class="sub">On a phone, open learn.jasparstudio.com and follow the steps shown here. On a computer, Chrome and Edge show an install button at the right end of the address bar.</div>';
@@ -121,7 +121,7 @@
     if (where === 'home' && (!phoneSized() || installHidden())) return '';
     var acts = (INSTALL ? '<button class="btn btn-primary" type="button" data-act="install">' + ico('i-download', 'icon-sm') + 'Install the app</button>' : '') +
       (where === 'home' ? '<button class="btn" type="button" data-act="installhide">Not now</button>' : '');
-    return '<div class="card install-card"><div class="row gap-8"><span class="install-ico">' + ico('i-phone') + '</span><div class="h-title">Put Learning on your phone</div></div>' +
+    return '<div class="card install-card"><div class="row gap-8"><span class="install-ico">' + ico('i-phone') + '</span><div class="h-title">Put Jaspar Learn on your phone</div></div>' +
       installSteps() + (acts ? '<div class="row wrap gap-6">' + acts + '</div>' : '') + '</div>';
   }
   function syncThemeColor() { var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#171B28' : '#FFFFFF'); }
@@ -142,7 +142,7 @@
   /* ---------- sign in ---------- */
   function vAuth() {
     var unique = C.uniqueTotal, hours = Math.round(totalMins() / 60);
-    var side = '<div class="auth-side"><div class="lp-mark" aria-hidden="true">L</div><div class="stack gap-8"><h1>Learning Platform</h1><div class="by">by Jaspar Studio</div></div>' +
+    var side = '<div class="auth-side"><img class="lp-logo lp-logo-xl" src="/logo.svg" alt="" width="64" height="64"><div class="stack gap-8"><h1>Jaspar Learn</h1><div class="by">Learning platform by Jaspar Studio</div></div>' +
       '<p>Learn Claude at your own pace with Anthropic\'s free courses and videos. Pass the exam, earn your medal and a Jaspar Studio certificate.</p>' +
       '<div class="stack gap-10 perks"><div class="perk">' + ico('i-layers') + C.tracks.length + ' learning tracks, ' + unique + ' items, about ' + hours + ' hours</div>' +
       '<div class="perk">' + ico('i-clock') + 'Timed exam for every track</div><div class="perk">' + ico('i-medal') + 'Medals, stars, badges and levels</div>' +
@@ -602,7 +602,7 @@
   }
   function inviteMessage(code) {
     return ['*Learn Claude, at your own pace* \uD83C\uDF93', '',
-      'I have set up a small learning platform for us. It gathers Anthropic\'s own free courses and videos on Claude into 5 tracks, with a short exam at the end of each track and a certificate.', '',
+      'I have set up Jaspar Learn, a small learning platform for us. It gathers Anthropic\'s own free courses and videos on Claude into 5 tracks, with a short exam at the end of each track and a certificate.', '',
       '\uD83D\uDC49 ' + location.origin, '',
       '*To join (2 minutes)*',
       '1. Open the link. If it opens inside WhatsApp, choose *Open in Safari* (iPhone) or *Open in Chrome* (Android) first.',
@@ -725,7 +725,7 @@
     if (a === 'install') {
       if (!INSTALL) return;
       var pr = INSTALL; INSTALL = null; pr.prompt();
-      return pr.userChoice.then(function (r) { if (r && r.outcome === 'accepted') toast('Installed. Find Learning on your home screen.'); rerender(); }, function () { rerender(); });
+      return pr.userChoice.then(function (r) { if (r && r.outcome === 'accepted') toast('Installed. Find Jaspar Learn on your home screen.'); rerender(); }, function () { rerender(); });
     }
     if (a === 'installhide') { try { localStorage.setItem('lp-install-hide', '1'); } catch (e) {} toast('Hidden. You can install it any time from Me.'); return rerender(); }
     if (a === 'theme') {
@@ -809,7 +809,7 @@
     e.preventDefault(); INSTALL = e;
     if (S && ['', '#home', '#me'].indexOf(location.hash) >= 0) rerender();
   });
-  window.addEventListener('appinstalled', function () { INSTALL = null; toast('Installed. Find Learning on your home screen.'); });
+  window.addEventListener('appinstalled', function () { INSTALL = null; toast('Installed. Find Jaspar Learn on your home screen.'); });
   (function () {
     var b = $('#banner'); if (!b || !window.ResizeObserver) return;
     new ResizeObserver(function () { if (b.offsetHeight) document.documentElement.style.setProperty('--banner-h', b.offsetHeight + 'px'); }).observe(b);
@@ -826,6 +826,6 @@
     return refresh().then(route).catch(function (e) { if (e.status === 401) { S = null; return vAuth(); } throw e; });
   }).catch(function () {
     var off = navigator.onLine === false;
-    $('#boot').innerHTML = '<div class="card narrow t-center"><div class="h-title">' + (off ? 'You are offline' : 'The platform did not load') + '</div><div class="sub">' + (off ? 'Connect to the internet, then open Learning again. Your progress is saved.' : 'Check your connection and reload the page.') + '</div></div>';
+    $('#boot').innerHTML = '<div class="card narrow t-center"><div class="h-title">' + (off ? 'You are offline' : 'The platform did not load') + '</div><div class="sub">' + (off ? 'Connect to the internet, then open Jaspar Learn again. Your progress is saved.' : 'Check your connection and reload the page.') + '</div></div>';
   });
 })();

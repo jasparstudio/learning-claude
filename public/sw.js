@@ -1,8 +1,8 @@
-// Learning Platform service worker. It makes the app installable and lets the
+// Jaspar Learn service worker. It makes the app installable and lets the
 // shell open on a weak connection. Network first, always: a learner online
 // always gets the newest version. The API (/api/) is never cached.
-var CACHE = 'lp-shell-v1';
-var SHELL = ['/', '/app.js', '/app.css', '/daylight.css', '/theme.js', '/content.json', '/manifest.webmanifest', '/icons/icon-192.png'];
+var CACHE = 'lp-shell-v2';
+var SHELL = ['/', '/app.js', '/app.css', '/daylight.css', '/theme.js', '/content.json', '/manifest.webmanifest', '/icons/icon-192.png', '/logo.svg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

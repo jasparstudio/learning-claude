@@ -1,4 +1,6 @@
-# Learning Platform by Jaspar Studio
+# Jaspar Learn (Learning Platform by Jaspar Studio)
+
+Shown on screen as **Jaspar Learn** since 4 Dec 2026, with the open book and spark logo (option A, chosen by Partha). `public/logo.svg` is the source; the PNG app icons in `public/icons/` are rendered from it. Certificates still read Jaspar Studio, Learning Platform.
 
 A learning platform that gathers Anthropic's own free courses, videos and guides into five tracks, with a timed exam per track, medals, badges, levels and a Jaspar Studio certificate that anyone can verify. Version 1 (a static page) went live 4 December 2026; version 2 (this one, with sign in, exams and certificates) was built the same day after Partha approved the wireframe and decisions A to I.
 

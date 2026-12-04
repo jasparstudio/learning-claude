@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Learning Platform by Jaspar Studio",
-  "short_name": "Learning",
+  "name": "Jaspar Learn",
+  "short_name": "Jaspar Learn",
   "description": "Learn Claude with Anthropic's free courses and videos. Pass the exam, earn your medal and a Jaspar Studio certificate.",
   "start_url": "/",
   "scope": "/",
