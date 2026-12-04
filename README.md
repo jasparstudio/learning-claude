@@ -10,6 +10,7 @@ A learning platform that gathers Anthropic's own free courses, videos and guides
 - **Rewards:** XP and six levels, 14 badges, stars per track, a weekly goal, a streak, an opt-in Hall of fame (certificates only). Pass all five exams for the Claude Practitioner certificate.
 - **Certificates:** numbered `JS-LP-YYYY-NNNN`, printable to PDF, verifiable at `/verify/<number>`. Signed "For Jaspar Studio" with the line that it is not an Anthropic certification. The admin can revoke and restore.
 - **Admin page** (inside the platform): learners, PIN resets, roles; question banks (upload, preview, approve, withdraw); invite code and news links; certificates.
+- **Phone app:** the site installs to a phone's home screen and opens full screen (a web app: manifest, icons, service worker). Android Chrome shows an Install button; iPhone shows the Safari steps (Share, then Add to Home Screen). A card on Home (phones only, can be hidden) and on Me explains it. The service worker is network first and never caches `/api/`, so learners online always get the newest version.
 
 ## Files
 
@@ -24,6 +25,7 @@ A learning platform that gathers Anthropic's own free courses, videos and guides
 | `public/daylight.css` | Daylight Studio v3, unchanged (SHA-256 starts `838f47288a407b03`) |
 | `public/content.json` | the tracks and items; edit this to change the content |
 | `public/theme.js` | light by default; a learner's dark choice is kept in their browser |
+| `public/manifest.webmanifest`, `public/sw.js`, `public/icons/` | phone app: install data, offline shell, icons (violet tile, white L) |
 | `archive/v1-static/` | version 1, kept for reference |
 
 No npm packages: Node 24 only (`node:http`, `node:sqlite`, `node:crypto`).
@@ -35,6 +37,8 @@ No npm packages: Node 24 only (`node:http`, `node:sqlite`, `node:crypto`).
 Daylight Studio v3. The app changes the six brand slot tokens (Jamun violet, `#5A3FC0` light, `#A994FF` dark) plus two approved deviations for this app only: medal tokens (gold, silver, bronze) and full width. Strict content security policy: no inline styles or scripts.
 
 Checks run 4 Dec 2026 with `~/Krishna/tools/shot.mjs` at 1440px and 390px: sign in, register, home, courses, track, exam rules, exam, result (pass and fail), certificates, trophies, prompts, me, admin (learners and exams), verify. No horizontal overflow, no undefined variables. API smoke test: 53 of 53 checks pass. Not yet tested: a real iPhone, a screen reader.
+
+Phone check 4 Dec 2026 (version 2.1): 18 screens at 360, 390, 768 and 1440 wide plus dark at 390, 90 views in all. No horizontal overflow, nothing off screen, no clipped text, tap targets at least 32px on touch screens, nothing hidden under the bottom bar, exam bar sits below the banner. Chrome reports the app installable (manifest clean, service worker active); offline it opens and says so. Fixed in this pass: the phone bottom bar had 5 buttons in 4 columns ("Me" wrapped), "Done" tags clipped on narrow track rows, small buttons on touch screens, the keyboard hint shown on phones, the sign in form below the fold on small phones.
 
 ## Run locally
 

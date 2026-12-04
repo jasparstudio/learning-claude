@@ -103,6 +103,29 @@
   }
   function show(id) { ['#boot', '#auth', '#public', '#app'].forEach(function (s) { $(s).hidden = s !== id; }); }
 
+  /* ---------- phone app (install) ---------- */
+  var INSTALL = null;
+  function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
+  function device() { var ua = navigator.userAgent || ''; if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'; if (/Android/.test(ua)) return 'android'; return 'other'; }
+  function phoneSized() { try { return matchMedia('(max-width: 780px)').matches || matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
+  function installHidden() { try { return localStorage.getItem('lp-install-hide') === '1'; } catch (e) { return false; } }
+  function installSteps() {
+    var d = device();
+    if (INSTALL) return '<div class="sub">One tap puts Learning on your home screen. It opens full screen, like any other app.</div>';
+    if (d === 'ios') return '<ol class="steps"><li>Open this page in <b>Safari</b>. If it opened inside WhatsApp, tap the Safari button first.</li><li>Tap <b>Share</b> ' + ico('i-share', 'icon-sm') + ' at the bottom of the screen.</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>';
+    if (d === 'android') return '<ol class="steps"><li>Open this page in <b>Chrome</b>. If it opened inside WhatsApp, tap the menu and choose <b>Open in Chrome</b>.</li><li>Tap the menu <b>⋮</b> at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>';
+    return '<div class="sub">On a phone, open learn.jasparstudio.com and follow the steps shown here. On a computer, Chrome and Edge show an install button at the right end of the address bar.</div>';
+  }
+  function installCard(where) {
+    if (standalone()) return where === 'me' ? '<div class="card"><div class="row gap-8"><span class="install-ico">' + ico('i-phone') + '</span><div class="h-title">Phone app</div><span class="tag ok">' + ico('i-check', 'icon-sm') + 'Installed</span></div><div class="sub">You are using the installed app. Your progress is the same on every device.</div></div>' : '';
+    if (where === 'home' && (!phoneSized() || installHidden())) return '';
+    var acts = (INSTALL ? '<button class="btn btn-primary" type="button" data-act="install">' + ico('i-download', 'icon-sm') + 'Install the app</button>' : '') +
+      (where === 'home' ? '<button class="btn" type="button" data-act="installhide">Not now</button>' : '');
+    return '<div class="card install-card"><div class="row gap-8"><span class="install-ico">' + ico('i-phone') + '</span><div class="h-title">Put Learning on your phone</div></div>' +
+      installSteps() + (acts ? '<div class="row wrap gap-6">' + acts + '</div>' : '') + '</div>';
+  }
+  function syncThemeColor() { var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#171B28' : '#FFFFFF'); }
+
   function paintBanner() {
     var st = S.streak.current;
     $('#b-left').innerHTML = st ? '<span class="stat-pill gold">' + ico('i-fire', 'icon-sm') + st + ' day streak</span>' : '<span class="stat-pill">' + ico('i-fire', 'icon-sm') + 'Start a streak today</span>';
@@ -121,7 +144,7 @@
     var unique = C.uniqueTotal, hours = Math.round(totalMins() / 60);
     var side = '<div class="auth-side"><div class="lp-mark" aria-hidden="true">L</div><div class="stack gap-8"><h1>Learning Platform</h1><div class="by">by Jaspar Studio</div></div>' +
       '<p>Learn Claude at your own pace with Anthropic\'s free courses and videos. Pass the exam, earn your medal and a Jaspar Studio certificate.</p>' +
-      '<div class="stack gap-10"><div class="perk">' + ico('i-layers') + C.tracks.length + ' learning tracks, ' + unique + ' items, about ' + hours + ' hours</div>' +
+      '<div class="stack gap-10 perks"><div class="perk">' + ico('i-layers') + C.tracks.length + ' learning tracks, ' + unique + ' items, about ' + hours + ' hours</div>' +
       '<div class="perk">' + ico('i-clock') + 'Timed exam for every track</div><div class="perk">' + ico('i-medal') + 'Medals, stars, badges and levels</div>' +
       '<div class="perk">' + ico('i-cert') + 'Jaspar Studio certificate you can verify online</div></div></div>';
     var tabs = '<div class="tabs-pill" role="group" aria-label="Sign in or register">' +
@@ -204,7 +227,7 @@
     var news = S.news.length ? S.news.slice(0, 3).map(function (n) { var k = KIND[n.kind] || KIND.guide; return '<a class="row item-title" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + ico(k[1], 'icon-sm') + '<span class="grow">' + esc(n.title) + '</span><span class="tag muted">' + (n.minutes ? hm(n.minutes) : k[0].toLowerCase()) + '</span></a>'; }).join('')
       : '<div class="sub">When Anthropic publishes something useful, it appears here.</div>';
 
-    paint('<section class="stack gap-16">' + hero +
+    paint('<section class="stack gap-16">' + hero + installCard('home') +
       '<div class="grid-2 grid-eq"><div class="card"><div class="between"><div class="h-title">Continue</div><span class="tag muted">' + esc(t.name) + (nx ? ' · item ' + (t.items.indexOf(nx) + 1) + ' of ' + t.items.length : '') + '</span></div>' + cont + '<div class="sub">Picks up on any device: your progress is saved to your name.</div></div>' +
       '<div class="card"><div class="between"><div class="h-title">Badges</div><a href="#trophies" class="t-sm t-bold">See all ' + S.badgeList.length + '</a></div><div class="badge-strip">' + strip.map(badgeCard).join('') + '</div></div></div>' +
       '<div class="card"><div class="between"><div class="h-title">Your path</div><a href="#courses" class="t-sm t-bold">All courses</a></div><div class="path">' + path + '</div></div>' +
@@ -296,7 +319,7 @@
       '<div class="stack gap-6">' + t.items.map(function (i) { return itemRow(ITEM[i.id], { next: nx && i.id === nx.id }); }).join('') + '</div>' +
       '<div class="sub">Each item opens Anthropic\'s page in a new tab. Come back and tick it; the tick is saved to your name.</div></div></div>' +
       '<div class="stack gap-12 sticky"><div class="card"><div class="between"><div class="h-title">Track exam</div>' + ico(s.exam.unlocked ? 'i-clock' : 'i-lock') + '</div>' +
-      '<div class="grid-2 t-sm"><div class="stack gap-2"><span class="t-xs t-bold t-ink3">QUESTIONS</span><b>' + E.questions + '</b></div><div class="stack gap-2"><span class="t-xs t-bold t-ink3">TIME</span><b>' + E.seconds / 60 + ' min</b></div>' +
+      '<div class="grid-2 facts-2 t-sm"><div class="stack gap-2"><span class="t-xs t-bold t-ink3">QUESTIONS</span><b>' + E.questions + '</b></div><div class="stack gap-2"><span class="t-xs t-bold t-ink3">TIME</span><b>' + E.seconds / 60 + ' min</b></div>' +
       '<div class="stack gap-2"><span class="t-xs t-bold t-ink3">PASS MARK</span><b>' + E.pass + '%</b></div><div class="stack gap-2"><span class="t-xs t-bold t-ink3">RETAKE</span><b>after ' + E.retakeHours + ' h</b></div></div>' +
       '<div class="stack gap-6 t-sm"><div class="row">' + medal('bronze') + '<span class="grow">Bronze · 1 star</span><b>' + E.pass + ' to ' + (E.silver - 1) + '%</b></div><div class="row">' + medal('silver') + '<span class="grow">Silver · 2 stars</span><b>' + E.silver + ' to ' + (E.gold - 1) + '%</b></div><div class="row">' + medal('gold') + '<span class="grow">Gold · 3 stars</span><b>' + E.gold + '% plus</b></div></div>' +
       examBox(t) + '<a class="btn" href="#exam/' + k + '">Exam rules</a></div>' +
@@ -360,7 +383,7 @@
         Q.options.map(function (o, i) { var sel = a[n] === i; return '<button class="choice' + (sel ? ' sel' : '') + '" type="button" data-act="choose" data-i="' + i + '" aria-pressed="' + sel + '"><span class="key">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
         '<div class="between"><button class="btn" type="button" data-act="prev"' + (n === 0 ? ' disabled' : '') + '>' + ico('i-back', 'icon-sm') + 'Previous</button>' +
         (n === p.questions.length - 1 ? '<button class="btn btn-primary" type="button" data-act="review">Review and submit ' + ico('i-arrow', 'icon-sm') + '</button>' : '<button class="btn btn-primary" type="button" data-act="next">Next ' + ico('i-arrow', 'icon-sm') + '</button>') + '</div>' +
-        '<div class="t-xs t-ink3">Keys: <span class="kbd">A</span> to <span class="kbd">D</span> choose · <span class="kbd">←</span> <span class="kbd">→</span> move · <span class="kbd">F</span> flag</div></div>' +
+        '<div class="t-xs t-ink3 keys-hint">Keys: <span class="kbd">A</span> to <span class="kbd">D</span> choose · <span class="kbd">←</span> <span class="kbd">→</span> move · <span class="kbd">F</span> flag</div></div>' +
         '<div class="card"><div class="h-title t-lg">Question map</div><div class="navgrid">' +
         p.questions.map(function (q, i) { return '<button class="nq' + (f[i] ? ' flag' : a[i] !== null ? ' ans' : '') + (i === n ? ' cur' : '') + '" type="button" data-act="goq" data-n="' + i + '" aria-label="Question ' + (i + 1) + (a[i] !== null ? ', answered' : '') + (f[i] ? ', flagged' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
         '<div class="legend"><span><i class="ans"></i>Answered</span><span><i class="flag"></i>Flagged</span><span><i></i>Not answered</span></div>' +
@@ -501,6 +524,7 @@
       '<div class="card"><div class="h-title">Settings</div><label class="row t-sm t-bold"><input type="checkbox" data-act="fame"' + (u.fame ? ' checked' : '') + '> Show my certificates in the Hall of fame</label>' +
       '<div class="stack gap-6"><span class="t-sm t-bold">Weekly goal</span><div class="row wrap gap-6">' + [3, 5, 10].map(function (g) { return '<button class="c-pill' + (g === u.goal ? ' sel' : '') + '" type="button" data-act="goal" data-goal="' + g + '" aria-pressed="' + (g === u.goal) + '">' + g + ' items</button>'; }).join('') + '</div></div>' +
       '<div class="row gap-6"><button class="btn btn-xs" type="button" data-act="theme">' + ico('i-sun', 'icon-sm') + 'Light or dark</button></div></div>' +
+      installCard('me') +
       '<form class="card" data-form="pin"><div class="h-title">Change your PIN</div><div class="grid-3">' +
       '<label class="field-lbl">Current PIN<input class="text-in pin-in" name="old" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>' +
       '<label class="field-lbl">New PIN<input class="text-in pin-in" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>' +
@@ -666,10 +690,17 @@
     var el = ev.target.closest('[data-act]'); if (!el || el.tagName === 'INPUT') return;
     var a = el.dataset.act;
     if (a === 'auth') { authMode = el.dataset.mode; return vAuth(); }
+    if (a === 'install') {
+      if (!INSTALL) return;
+      var pr = INSTALL; INSTALL = null; pr.prompt();
+      return pr.userChoice.then(function (r) { if (r && r.outcome === 'accepted') toast('Installed. Find Learning on your home screen.'); rerender(); }, function () { rerender(); });
+    }
+    if (a === 'installhide') { try { localStorage.setItem('lp-install-hide', '1'); } catch (e) {} toast('Hidden. You can install it any time from Me.'); return rerender(); }
     if (a === 'theme') {
       var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       try { localStorage.setItem('lp-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeColor();
       return paintBanner();
     }
     if (a === 'tick') {
@@ -737,6 +768,19 @@
   }
 
   window.addEventListener('hashchange', route);
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); INSTALL = e;
+    if (S && ['', '#home', '#me'].indexOf(location.hash) >= 0) rerender();
+  });
+  window.addEventListener('appinstalled', function () { INSTALL = null; toast('Installed. Find Learning on your home screen.'); });
+  (function () {
+    var b = $('#banner'); if (!b || !window.ResizeObserver) return;
+    new ResizeObserver(function () { if (b.offsetHeight) document.documentElement.style.setProperty('--banner-h', b.offsetHeight + 'px'); }).observe(b);
+  })();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  syncThemeColor();
 
   /* ---------- boot ---------- */
   fetch('/content.json', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (c) {
@@ -744,6 +788,7 @@
     if (location.pathname.indexOf('/verify') === 0) return route();
     return refresh().then(route).catch(function (e) { if (e.status === 401) { S = null; return vAuth(); } throw e; });
   }).catch(function () {
-    $('#boot').innerHTML = '<div class="card narrow t-center"><div class="h-title">The platform did not load</div><div class="sub">Check your connection and reload the page.</div></div>';
+    var off = navigator.onLine === false;
+    $('#boot').innerHTML = '<div class="card narrow t-center"><div class="h-title">' + (off ? 'You are offline' : 'The platform did not load') + '</div><div class="sub">' + (off ? 'Connect to the internet, then open Learning again. Your progress is saved.' : 'Check your connection and reload the page.') + '</div></div>';
   });
 })();
