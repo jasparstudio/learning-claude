@@ -30,10 +30,11 @@ Edit the `TRACKS` array at the top of `app.js`. Each item is `[type, title, url,
 
 ## Hosting
 
-Address approved by Partha 4 Dec 2026: **https://learn.jasparstudio.com**. Same pattern as the `jaspar-studio` Coolify app: Dockerfile build pack, `nginx:1.27-alpine` serving the four files. `nginx.conf` adds `X-Robots-Tag: noindex, nofollow`, `nosniff`, a referrer policy and `no-cache`; `robots.txt` disallows all. Local git repo on `main` (commit 3576237), no remote yet.
+**Live since 4 Dec 2026: https://learn.jasparstudio.com** (approved by Partha the same day).
 
-To go live (Partha's hands, the deploy token is read+deploy only):
-1. Private GitHub repo `jasparstudio/learning-claude`, push `main`.
-2. Coolify: new application from that repo, Dockerfile build pack, port 80, domain `https://learn.jasparstudio.com`.
-3. Cloudflare zone jasparstudio.com: A record `learn` to `91.98.230.58`, DNS only (grey cloud).
-4. Deploy (`POST /api/v1/deploy?uuid=<app uuid>`), then check the live response: HTTP 200, page title, `X-Robots-Tag` header.
+- Coolify app `learning-claude`, uuid `6pnp3y20hhpv18lbqimdskfd`, project Jaspar Studio / production. Source: public repo https://github.com/jasparstudio/learning-claude, branch `main`, Dockerfile build pack, port 80. Public because the existing Jaspar deploy key is scoped to the jaspar-studio repo; the content is generic and holds no secrets.
+- `nginx:1.27-alpine` serves the four files. `nginx.conf` adds `X-Robots-Tag: noindex, nofollow`, `nosniff`, a referrer policy and `no-cache`; `robots.txt` disallows all. HTTP redirects to HTTPS; Let's Encrypt certificate.
+- DNS: Cloudflare zone jasparstudio.com, A record `learn` to `91.98.230.58`, DNS only.
+- Server watch baseline re-recorded 4 Dec 2026 with the new app (old one kept as `baseline.before-2026-12-04.txt`).
+
+To update: edit, commit, push `main` (GitHub account Jaspar-keystone), then deploy: `POST https://s1coolhz.seapps.io/api/v1/deploy?uuid=6pnp3y20hhpv18lbqimdskfd` (no auto deploy on push). Check the live response, not the deploy status.
