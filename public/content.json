@@ -1,0 +1,539 @@
+{
+  "version": "2026-12-04",
+  "checked": "2026-12-04",
+  "tracks": [
+    {
+      "k": 1,
+      "short": "Starters",
+      "name": "Starters",
+      "who": "Everyone starts here. How Claude works, what to trust, and how to work with it well.",
+      "builder": false,
+      "level": "Beginner",
+      "tags": [
+        "Most popular",
+        "Start here"
+      ],
+      "outcomes": [
+        "Explain in plain words how Claude writes an answer",
+        "Know when to trust an answer and when to check it",
+        "Decide what is safe to share, and pick the right model",
+        "Use the 4D framework: delegation, description, discernment and diligence"
+      ],
+      "items": [
+        {
+          "id": "s1",
+          "type": "video",
+          "title": "What happens when you talk to AI?",
+          "url": "https://www.youtube.com/watch?v=j1Vk6Y-23CY",
+          "min": 5,
+          "why": "How a model writes an answer, in plain words.",
+          "label": null
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "Claude 101",
+          "url": "https://academy.claude.com/courses/claude-101",
+          "min": 150,
+          "why": "The basics of using Claude day to day.",
+          "label": null
+        },
+        {
+          "id": "s3",
+          "type": "video",
+          "title": "Can you trust what AI tells you?",
+          "url": "https://www.youtube.com/watch?v=cIMlBw2nqfA",
+          "min": 5,
+          "why": "When to rely on an answer and when to check it.",
+          "label": null
+        },
+        {
+          "id": "s4",
+          "type": "video",
+          "title": "What does AI actually know about you?",
+          "url": "https://www.youtube.com/watch?v=ANDl5Tkru7g",
+          "min": 5,
+          "why": "What happens to what you share, and how far it goes.",
+          "label": null
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "AI Fluency: Framework and foundations",
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+          "min": 240,
+          "why": "The 4D framework: Delegation, Description, Discernment and Diligence.",
+          "label": null
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "AI capabilities and limitations",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+          "min": 210,
+          "why": "An accurate picture of what models can and cannot do.",
+          "label": null
+        },
+        {
+          "id": "s7",
+          "type": "video",
+          "title": "Which Claude model should you use?",
+          "url": "https://www.youtube.com/watch?v=71-8fJIGi34",
+          "min": 4,
+          "why": "Choosing a model, and why the cheapest is not always cheapest.",
+          "label": null
+        },
+        {
+          "id": "s8",
+          "type": "guide",
+          "title": "Getting started with Claude",
+          "url": "https://academy.claude.com/tutorials/getting-started-with-claude",
+          "min": 10,
+          "why": "Anthropic's help centre guide to the basics.",
+          "label": null
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "short": "Advanced",
+      "name": "Advanced users",
+      "who": "Claude across the working day: documents, slides, team channels, and tasks it carries out for you.",
+      "builder": false,
+      "level": "Intermediate",
+      "tags": [
+        "Cowork",
+        "Office apps"
+      ],
+      "outcomes": [
+        "Hand Claude a real task on your files and check the result",
+        "Turn one brief into a deck, a document and a summary",
+        "Use Claude inside Word and a team channel",
+        "Explain what is kept, for how long, and why"
+      ],
+      "items": [
+        {
+          "id": "a1",
+          "type": "video",
+          "title": "Five brand new ways to use Claude at work",
+          "url": "https://www.youtube.com/watch?v=t2Zo3YAJdj4",
+          "min": 4,
+          "why": "Meetings, whiteboards, sheets, data and connectors in one tour.",
+          "label": null
+        },
+        {
+          "id": "a2",
+          "type": "video",
+          "title": "Claude Cowork and chat are now one Claude",
+          "url": "https://www.youtube.com/watch?v=qMUf-jwSpMo",
+          "min": 1,
+          "why": "One place to talk and to get work done.",
+          "label": null
+        },
+        {
+          "id": "a3",
+          "type": "course",
+          "title": "Introduction to Claude Cowork",
+          "url": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+          "min": 150,
+          "why": "Hand Claude real tasks on your files and apps.",
+          "label": null
+        },
+        {
+          "id": "a4",
+          "type": "video",
+          "title": "Projects are now a conversation with Claude",
+          "url": "https://www.youtube.com/watch?v=5qt_aGyAsKk",
+          "min": 1,
+          "why": "Keeping a body of work and its context together.",
+          "label": null
+        },
+        {
+          "id": "a5",
+          "type": "video",
+          "title": "Meet Claude Slides, Claude Design and Claude Docs",
+          "url": "https://www.youtube.com/watch?v=To5nrYqvR44",
+          "min": 2,
+          "why": "One brief becomes a deck, images and a one page summary.",
+          "label": null
+        },
+        {
+          "id": "a6",
+          "type": "video",
+          "title": "Claude for Word: Turn a draft into a finished document",
+          "url": "https://www.youtube.com/watch?v=x80HVKbZrno",
+          "min": 7,
+          "why": "Working with Claude inside Microsoft Word.",
+          "label": null
+        },
+        {
+          "id": "a7",
+          "type": "video",
+          "title": "Getting started with Claude Tag",
+          "url": "https://www.youtube.com/watch?v=_f_rtbW_uFM",
+          "min": 3,
+          "why": "Adding Claude to a team channel such as Slack.",
+          "label": null
+        },
+        {
+          "id": "a8",
+          "type": "course",
+          "title": "Introduction to Claude Tag",
+          "url": "https://academy.claude.com/courses/introduction-to-claude-tag",
+          "min": 150,
+          "why": "Claude as a member of the team conversation.",
+          "label": null
+        },
+        {
+          "id": "a9",
+          "type": "course",
+          "title": "Building effective human-agent teams",
+          "url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+          "min": 45,
+          "why": "Preparing a team to work alongside AI.",
+          "label": "beta"
+        },
+        {
+          "id": "a10",
+          "type": "video",
+          "title": "How data retention works when using Claude",
+          "url": "https://www.youtube.com/watch?v=PQGxYvkMobQ",
+          "min": 2,
+          "why": "What is kept, for how long, and why.",
+          "label": null
+        },
+        {
+          "id": "a11",
+          "type": "course",
+          "title": "Deploying Claude Enterprise with confidence",
+          "url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
+          "min": 150,
+          "why": "The five decisions behind a company rollout.",
+          "label": "for leaders"
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "short": "Prompting",
+      "name": "Prompt specialization",
+      "who": "Ask so you get what you want the first time. Try the request builder, then read Anthropic's guides.",
+      "builder": true,
+      "level": "Beginner",
+      "tags": [
+        "Quick win",
+        "Hands on"
+      ],
+      "outcomes": [
+        "Write a request with the five parts: context, task, material, shape and limits",
+        "Give examples and structure so the answer comes back the way you need",
+        "Improve a request when the first answer misses",
+        "Test a request so it works every time, not just once"
+      ],
+      "items": [
+        {
+          "id": "p1",
+          "type": "guide",
+          "title": "Best practices for prompt engineering",
+          "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+          "min": 20,
+          "why": "Anthropic's own guide to writing good requests.",
+          "label": null
+        },
+        {
+          "id": "p2",
+          "type": "guide",
+          "title": "Prompt engineering overview",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+          "min": 15,
+          "why": "The official reference, with a page for each technique.",
+          "label": null
+        },
+        {
+          "id": "p3",
+          "type": "practice",
+          "title": "Prompt engineering interactive tutorial",
+          "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+          "min": null,
+          "why": "Exercises step by step. Written for older models and needs an API key.",
+          "label": "technical"
+        },
+        {
+          "id": "p4",
+          "type": "course",
+          "title": "Introduction to evals",
+          "url": "https://academy.claude.com/courses/introduction-to-evals",
+          "min": 60,
+          "why": "How to test whether a prompt really works, every time.",
+          "label": "technical"
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "short": "Agentic",
+      "name": "Agentic AI",
+      "who": "When Claude does the work, not just the talking: agents, tools, skills and Claude Code, and how companies run them.",
+      "builder": false,
+      "level": "Advanced",
+      "tags": [
+        "Agents",
+        "Claude Code"
+      ],
+      "outcomes": [
+        "Tell an agent from a workflow, and when each one fits",
+        "Explain how tools, MCP and skills extend what Claude can do",
+        "Split a big job across subagents and keep the work checked",
+        "Judge how companies roll out agents safely"
+      ],
+      "items": [
+        {
+          "id": "g1",
+          "type": "video",
+          "title": "Building the future of agentic infrastructure",
+          "url": "https://www.youtube.com/watch?v=ksfm6jeTg3Q",
+          "min": 17,
+          "why": "Agents moving from tools you prompt to systems that run the business.",
+          "label": null
+        },
+        {
+          "id": "g2",
+          "type": "guide",
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "min": 25,
+          "why": "Anthropic's classic article: start simple, add complexity only when needed.",
+          "label": null
+        },
+        {
+          "id": "g3",
+          "type": "course",
+          "title": "Introduction to subagents",
+          "url": "https://academy.claude.com/courses/introduction-to-subagents",
+          "min": 45,
+          "why": "Splitting a big job across helper agents.",
+          "label": null
+        },
+        {
+          "id": "g4",
+          "type": "course",
+          "title": "Introduction to agent skills",
+          "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+          "min": 60,
+          "why": "Packaging know how so Claude can reuse it.",
+          "label": null
+        },
+        {
+          "id": "g5",
+          "type": "course",
+          "title": "Introduction to Model Context Protocol",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+          "min": 60,
+          "why": "How Claude connects to other tools and data.",
+          "label": null
+        },
+        {
+          "id": "g6",
+          "type": "course",
+          "title": "Claude Code 101",
+          "url": "https://academy.claude.com/courses/claude-code-101",
+          "min": 90,
+          "why": "Claude as a hands on builder.",
+          "label": null
+        },
+        {
+          "id": "g7",
+          "type": "course",
+          "title": "Claude Code in action",
+          "url": "https://academy.claude.com/courses/claude-code-in-action",
+          "min": 60,
+          "why": "Real tasks, start to finish.",
+          "label": null
+        },
+        {
+          "id": "g8",
+          "type": "video",
+          "title": "How auto mode works with Claude Code",
+          "url": "https://www.youtube.com/watch?v=b8SV4U6fEIc",
+          "min": 6,
+          "why": "Long jobs with fewer interruptions, and the safety check behind it.",
+          "label": null
+        },
+        {
+          "id": "g9",
+          "type": "video",
+          "title": "Building verification loops in Claude Code",
+          "url": "https://www.youtube.com/watch?v=mQZB0l-rhxE",
+          "min": 3,
+          "why": "Claude checking its own work as it goes.",
+          "label": null
+        },
+        {
+          "id": "g10",
+          "type": "video",
+          "title": "DoorDash gave every employee Claude Code",
+          "url": "https://www.youtube.com/watch?v=hyqLNX3VExQ",
+          "min": 25,
+          "why": "A company wide rollout, told by the people who ran it.",
+          "label": "story"
+        },
+        {
+          "id": "g11",
+          "type": "video",
+          "title": "How Spotify runs agents across 20M+ lines of code, with Niklas Gustavsson",
+          "url": "https://www.youtube.com/watch?v=9DHZLw5653E",
+          "min": 26,
+          "why": "Agents at scale in a large engineering team.",
+          "label": "story"
+        },
+        {
+          "id": "g12",
+          "type": "video",
+          "title": "Inside Shopify's AI strategy with CTO Mikhail Parakhin",
+          "url": "https://www.youtube.com/watch?v=9GtcbnmldcY",
+          "min": 12,
+          "why": "A technology chief on where the value really is.",
+          "label": "story"
+        },
+        {
+          "id": "g13",
+          "type": "course",
+          "title": "Building with the Claude API",
+          "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+          "min": 540,
+          "why": "The full developer course, for anyone who wants to build.",
+          "label": "optional"
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "short": "Finance",
+      "name": "Finance planning",
+      "who": "For FP&A, budgeting and reporting. Take Starters first. Keep the numbers in the spreadsheet and use Claude to build, check and explain them.",
+      "builder": false,
+      "level": "Intermediate",
+      "tags": [
+        "For finance teams",
+        "Excel"
+      ],
+      "hint": "Take Starters first",
+      "outcomes": [
+        "Use Claude inside Excel to build and explain a model",
+        "Check every figure against its source before it goes out",
+        "Draft variance commentary and board pack narrative",
+        "Choose ready made finance plugins and workflows"
+      ],
+      "items": [
+        {
+          "id": "f1",
+          "type": "guide",
+          "title": "Getting started with Claude in Excel",
+          "url": "https://academy.claude.com/tutorials/getting-started-with-claude-in-excel",
+          "min": 10,
+          "why": "Install the add in and run a first task in a workbook.",
+          "label": null
+        },
+        {
+          "id": "f2",
+          "type": "guide",
+          "title": "Claude in Excel: official guide",
+          "url": "https://claude.com/docs/office-agents/excel",
+          "min": 10,
+          "why": "Plans, setup, and what it does not handle, such as macros and VBA.",
+          "label": null
+        },
+        {
+          "id": "f3",
+          "type": "guide",
+          "title": "Understand and extend an inherited spreadsheet",
+          "url": "https://academy.claude.com/use-cases/understand-and-extend-an-inherited-spreadsheet",
+          "min": 10,
+          "why": "Make sense of someone else's model before you change it.",
+          "label": null
+        },
+        {
+          "id": "f4",
+          "type": "guide",
+          "title": "Financial analysis workflows with Claude",
+          "url": "https://academy.claude.com/tutorials/financial-analysis-workflows-with-claude",
+          "min": 20,
+          "why": "Analysis workflows, step by step.",
+          "label": null
+        },
+        {
+          "id": "f5",
+          "type": "video",
+          "title": "Claude Fable 5.1 runs the forecast overnight",
+          "url": "https://www.youtube.com/watch?v=S9IJ1GgAAxE",
+          "min": 1,
+          "why": "A forecast built from raw data, with the numbers checked.",
+          "label": null
+        },
+        {
+          "id": "f6",
+          "type": "guide",
+          "title": "How Anthropic's finance team uses Claude",
+          "url": "https://claude.com/resources/articles/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers",
+          "min": 10,
+          "why": "A monthly variance review against forecast, and the story behind it.",
+          "label": null
+        },
+        {
+          "id": "f7",
+          "type": "webinar",
+          "title": "How finance teams use Claude Cowork",
+          "url": "https://claude.com/resources/webinars/how-finance-teams-use-claude-cowork",
+          "min": null,
+          "why": "Rolling forecasts, variance commentary, flux analysis and board packs.",
+          "label": null
+        },
+        {
+          "id": "f8",
+          "type": "course",
+          "title": "Introduction to Claude Cowork",
+          "url": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+          "min": 150,
+          "why": "Also in Advanced users. Tick it once and it counts in both.",
+          "label": null
+        },
+        {
+          "id": "f9",
+          "type": "guide",
+          "title": "Cowork and plugins for finance",
+          "url": "https://claude.com/resources/articles/cowork-plugins-finance",
+          "min": 10,
+          "why": "Ready made finance plugins and what each one covers.",
+          "label": null
+        },
+        {
+          "id": "f10",
+          "type": "plugin",
+          "title": "Finance plugin",
+          "url": "https://claude.com/marketplace/plugins/finance",
+          "min": null,
+          "why": "Monthly close, reconciliation, statements and variance analysis.",
+          "label": null
+        },
+        {
+          "id": "f11",
+          "type": "guide",
+          "title": "Use case library",
+          "url": "https://academy.claude.com/use-cases",
+          "min": null,
+          "why": "Worked examples to copy and adapt; filter the list to finance.",
+          "label": null
+        },
+        {
+          "id": "f12",
+          "type": "video",
+          "title": "Claude Fable 5.1 builds the ops review in Slack",
+          "url": "https://www.youtube.com/watch?v=G3vwVsh9RtU",
+          "min": 1,
+          "why": "Raw data to a finished review deck, checked as it goes.",
+          "label": null
+        }
+      ]
+    }
+  ]
+}

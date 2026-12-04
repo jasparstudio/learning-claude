@@ -1,40 +1,58 @@
-# Learning Claude
+# Learning Platform by Jaspar Studio
 
-A simple training app that gathers Anthropic's own free courses, videos and guides into five tracks, for people starting out with Claude. Built 4 December 2026 for Partha (board members who asked for Claude training, and a friend who works in finance planning).
+A learning platform that gathers Anthropic's own free courses, videos and guides into five tracks, with a timed exam per track, medals, badges, levels and a Jaspar Studio certificate that anyone can verify. Version 1 (a static page) went live 4 December 2026; version 2 (this one, with sign in, exams and certificates) was built the same day after Partha approved the wireframe and decisions A to I.
 
 ## What it is
 
-- **Five tracks:** 1 Starters, 2 Advanced users, 3 Prompt specialization, 4 Agentic AI, 5 Finance planning. 47 unique items (courses, videos, guides, a webinar, a plugin), about 38 hours of listed time.
-- **Four screens:** Home (progress, next item, track cards), Tracks (one track at a time, tick items done), Prompts (a five part request builder with examples and copy), Library (everything in one list, filter and search).
-- **Generic on purpose:** no internal names, no examples from our own build. Every link opens an Anthropic site: academy.claude.com, claude.com, support.claude.com, platform.claude.com, anthropic.com, github.com/anthropics.
-- **No accounts, no server:** progress, theme choice and the prompt draft live in each viewer's browser (localStorage). Nothing is sent anywhere.
+- **Five tracks:** 1 Starters, 2 Advanced users, 3 Prompt specialization, 4 Agentic AI, 5 Finance planning. 47 items (courses, videos, guides, a webinar, a plugin), about 38 hours. Every link opens an Anthropic site; links last checked 4 Dec 2026 (all 47 answer 200, no redirects).
+- **Sign in:** name plus a 6 digit PIN, with an invite code to register. PINs are stored scrambled (scrypt). Five wrong tries lock the account for 15 minutes; a forgotten PIN needs a one-use reset code from the admin (valid 48 hours).
+- **Exams:** the exam opens when every item in the track is ticked and the track's question bank is approved. 20 questions drawn evenly across the bank's four sections, 25 minutes, pass 70%. Bronze 70, silver 85, gold 95. Retake after 24 hours; the best result counts. The answer key never leaves the server; the result shows topics and items to revisit, not the key.
+- **Rewards:** XP and six levels, 14 badges, stars per track, a weekly goal, a streak, an opt-in Hall of fame (certificates only). Pass all five exams for the Claude Practitioner certificate.
+- **Certificates:** numbered `JS-LP-YYYY-NNNN`, printable to PDF, verifiable at `/verify/<number>`. Signed "For Jaspar Studio" with the line that it is not an Anthropic certification. The admin can revoke and restore.
+- **Admin page** (inside the platform): learners, PIN resets, roles; question banks (upload, preview, approve, withdraw); invite code and news links; certificates.
 
 ## Files
 
-| File | What |
+| Path | What |
 |---|---|
-| `index.html` | shell: side rail, top bar, bottom dock on phones, icon set |
-| `daylight.css` | Daylight Studio v3 reference stylesheet, copied unchanged from `~/Projects/Jaspar/design-system/daylight-studio/daylight.css` (SHA-256 starts `838f47288a407b03`) |
-| `app.css` | brand slot plus app parts, tokens only |
-| `app.js` | all content (the `TRACKS` array) and the four screens |
+| `server/server.mjs` | HTTP server: API, static files, security headers, rate limit |
+| `server/logic.mjs` | content index, exam rules, XP, levels, badges, paper drawing, bank checks |
+| `server/db.mjs` | SQLite (`node:sqlite`), tables and helpers |
+| `public/index.html` | shell: icon rail, banner, bottom dock on phones, icon set |
+| `public/app.js` | every screen, router and API calls |
+| `public/app.css` | brand slot, medal tokens and app parts |
+| `public/daylight.css` | Daylight Studio v3, unchanged (SHA-256 starts `838f47288a407b03`) |
+| `public/content.json` | the tracks and items; edit this to change the content |
+| `public/theme.js` | light by default; a learner's dark choice is kept in their browser |
+| `archive/v1-static/` | version 1, kept for reference |
+
+No npm packages: Node 24 only (`node:http`, `node:sqlite`, `node:crypto`).
+
+**Question banks are not in this repo.** The repo is public, and the banks hold the answer key. They live in `~/Projects/Jaspar/apps/learning-claude-docs/banks/track-1..5.json`, are approved in the Jaspar Admin inbox, then uploaded and approved on the platform's admin page.
 
 ## Design
 
-Daylight Studio v3, per its section 11: the app changes only the six brand slot tokens. Brand is **Jamun violet** (`#5A3FC0` light, `#A994FF` dark). Contrast checked: light text on soft 6.2:1, ink on brand 7.2:1; dark 5.4:1 and 7.3:1 (AA needs 4.5).
+Daylight Studio v3. The app changes the six brand slot tokens (Jamun violet, `#5A3FC0` light, `#A994FF` dark) plus two approved deviations for this app only: medal tokens (gold, silver, bronze) and full width. Strict content security policy: no inline styles or scripts.
 
-Checks run 4 Dec 2026 with `~/Krishna/tools/shot.mjs`: Home, Tracks, Prompts and Library at 1440px and 390px, Home in light and dark. No horizontal overflow, no undefined variables. No hex outside the brand slot, no raw font sizes, no inline layout styles, no emoji, no long dashes. Not yet tested: keyboard tab order on every screen, a real iPhone.
+Checks run 4 Dec 2026 with `~/Krishna/tools/shot.mjs` at 1440px and 390px: sign in, register, home, courses, track, exam rules, exam, result (pass and fail), certificates, trophies, prompts, me, admin (learners and exams), verify. No horizontal overflow, no undefined variables. API smoke test: 53 of 53 checks pass. Not yet tested: a real iPhone, a screen reader.
 
-## Updating the content
+## Run locally
 
-Edit the `TRACKS` array at the top of `app.js`. Each item is `[type, title, url, minutes or null, one line why, optional label]`. Types: course, video, guide, practice, webinar, plugin. Anthropic adds courses and videos often; the full lists are https://academy.claude.com/courses and https://claude.com/resources/videos. Re-check links before each update.
+```bash
+DATA_DIR=./data PORT=3100 node --disable-warning=ExperimentalWarning server/server.mjs
+```
+
+On first start with no admin, the server prints a one-use **admin claim code** to its log. Register with that code as the invite code and that account becomes the admin. The server also creates the learner invite code (`JS-` plus 6 characters), shown on the admin page.
 
 ## Hosting
 
-**Live since 4 Dec 2026: https://learn.jasparstudio.com** (approved by Partha the same day).
+https://learn.jasparstudio.com
 
-- Coolify app `learning-claude`, uuid `6pnp3y20hhpv18lbqimdskfd`, project Jaspar Studio / production. Source: public repo https://github.com/jasparstudio/learning-claude, branch `main`, Dockerfile build pack, port 80. Public because the existing Jaspar deploy key is scoped to the jaspar-studio repo; the content is generic and holds no secrets.
-- `nginx:1.27-alpine` serves the four files. `nginx.conf` adds `X-Robots-Tag: noindex, nofollow`, `nosniff`, a referrer policy and `no-cache`; `robots.txt` disallows all. HTTP redirects to HTTPS; Let's Encrypt certificate.
+- Coolify app `learning-claude`, uuid `6pnp3y20hhpv18lbqimdskfd`, project Jaspar Studio / production. Source: public repo https://github.com/jasparstudio/learning-claude, branch `main`, Dockerfile build pack.
+- **Port 3000.** Persistent storage must be mounted at **`/data`** (the SQLite file `learning.db` lives there). Without the volume every deploy wipes learners and certificates.
+- Health check: `GET /healthz`. Headers: CSP, `X-Robots-Tag: noindex`, `X-Frame-Options: DENY`, `nosniff`. Session cookie is HttpOnly, SameSite Lax, Secure behind HTTPS.
 - DNS: Cloudflare zone jasparstudio.com, A record `learn` to `91.98.230.58`, DNS only.
-- Server watch baseline re-recorded 4 Dec 2026 with the new app (old one kept as `baseline.before-2026-12-04.txt`).
+- First deploy: read the admin claim code from the Coolify log (Partha does this) and register with it.
+- Backup: copy `/data/learning.db` (with its `-wal` file) from the volume. The weekly report to the Jaspar Admin comes later.
 
-To update: edit, commit, push `main` (GitHub account Jaspar-keystone), then deploy: `POST https://s1coolhz.seapps.io/api/v1/deploy?uuid=6pnp3y20hhpv18lbqimdskfd` (no auto deploy on push). Check the live response, not the deploy status.
+To update: edit, commit, push `main` (GitHub account Jaspar-keystone), then deploy with `POST https://s1coolhz.seapps.io/api/v1/deploy?uuid=6pnp3y20hhpv18lbqimdskfd` (no auto deploy on push). Check the live response, not the deploy status.
